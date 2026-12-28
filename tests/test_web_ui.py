@@ -1,10 +1,10 @@
 """UI tests for skill-hub web interface using Playwright."""
 
-import tempfile
-from pathlib import Path
+from threading import Thread
 
 import pytest
 from playwright.sync_api import sync_playwright
+from werkzeug.serving import make_server
 
 from skill_hub.web.app import create_app
 
@@ -20,20 +20,27 @@ def rendered_html():
 
 
 @pytest.fixture
-def browser(rendered_html):
-    """Create a Playwright browser with the rendered HTML loaded."""
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page()
-        # Write HTML to temp file and load via file://
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".html", delete=False) as f:
-            f.write(rendered_html)
-            temp_path = f.name
-        page.goto(f"file://{temp_path}")
-        page.wait_for_load_state("domcontentloaded")
-        yield page
-        browser.close()
-        Path(temp_path).unlink(missing_ok=True)
+def browser():
+    """Create a Playwright browser against a live dev server.
+
+    Serving over HTTP (instead of file://) ensures static assets such as
+    app.js and style.css resolve correctly.
+    """
+    app = create_app()
+    server = make_server("127.0.0.1", 0, app, threaded=True)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page()
+            page.goto(f"http://127.0.0.1:{server.server_port}/")
+            page.wait_for_load_state("domcontentloaded")
+            yield page
+            browser.close()
+    finally:
+        server.shutdown()
+        thread.join(timeout=5)
 
 
 class TestSettingsPanel:
