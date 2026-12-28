@@ -1181,8 +1181,8 @@ const __INITIAL_DATA__ = window.__INITIAL_DATA__ || null;
                     <span class="flex-1 font-medium cursor-pointer hover:underline hover:text-blue-600" onclick="toggleMeta('${escapedName}', this)">${escHtml(s.name)}</span>
                     <span class="flex items-center">${dirDots}</span>
                     ${isInstalled
-                      ? `<button onclick="uninstallSkill('${escapedName}', this)" class="px-3 py-1 rounded border border-red-500 text-red-600 text-xs hover:bg-red-50 cursor-pointer">${t('uninstall')}</button>`
-                      : `<button onclick="installSkill('${escapedName}', this)" class="px-3 py-1 rounded border border-green-600 text-green-700 text-xs hover:bg-green-50 cursor-pointer">${t('install')}</button>`
+                      ? `<button onclick="uninstallSkill('${escapedName}', this)" class="btn-action px-3 py-1 rounded border border-red-500 text-red-600 text-xs hover:bg-red-50 cursor-pointer">${t('uninstall')}</button>`
+                      : `<button onclick="installSkill('${escapedName}', this)" class="btn-action px-3 py-1 rounded border border-green-600 text-green-700 text-xs hover:bg-green-50 cursor-pointer">${t('install')}</button>`
                     }
                   </li>
                   <div id="meta-${escapedName}" class="hidden bg-white border border-gray-300 rounded-lg p-4 mx-3 mb-2 text-sm leading-relaxed"></div>`;
@@ -1309,8 +1309,8 @@ const __INITIAL_DATA__ = window.__INITIAL_DATA__ || null;
                       <span class="flex-1 min-w-0 font-medium cursor-pointer hover:underline hover:text-blue-600" onclick="toggleMeta('${escapedName}', this)">${escHtml(s.name)}</span>
                       <span class="flex items-center shrink-0">${dirDots}</span>
                       ${isInstalled
-                        ? `<button onclick="uninstallSkill('${escapedName}', this)" class="px-3 py-1 rounded border border-red-500 text-red-600 text-xs hover:bg-red-50 cursor-pointer shrink-0">${t('uninstall')}</button>`
-                        : `<button onclick="installSkill('${escapedName}', this)" class="px-3 py-1 rounded border border-green-600 text-green-700 text-xs hover:bg-green-50 cursor-pointer shrink-0">${t('install')}</button>`
+                        ? `<button onclick="uninstallSkill('${escapedName}', this)" class="btn-action px-3 py-1 rounded border border-red-500 text-red-600 text-xs hover:bg-red-50 cursor-pointer">${t('uninstall')}</button>`
+                        : `<button onclick="installSkill('${escapedName}', this)" class="btn-action px-3 py-1 rounded border border-green-600 text-green-700 text-xs hover:bg-green-50 cursor-pointer">${t('install')}</button>`
                       }
                     </li>
                     <div id="meta-${escapedName}" class="hidden bg-white border border-gray-300 rounded-lg p-4 mx-3 mb-2 text-sm leading-relaxed"></div>`;
