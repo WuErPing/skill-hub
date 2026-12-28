@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-28
+
+### Added
+- **External static assets**: Web UI JavaScript extracted from the HTML template into `static/app.js` (~1650 lines), improving maintainability and enabling proper caching
+- **Two-step add-repo flow**: The Manage Repos panel now opens to the repository list; clicking "Add Repo" reveals a validated URL input with inline feedback (GitHub URL check, local-path detection)
+- **Grouped repository list**: Repositories render under REMOTE/LOCAL group headers with count badges and semantic status dots, matching the sidebar
+- **Busy guards**: 16 action functions now prevent double-submits with a shared in-flight guard
+- **Stacked toast notifications**: Toast system replaced with a stacking implementation (max 3, fade/slide animations, success/error variants)
+- **Tailwind v4 toolchain**: Rebuilt the CSS pipeline on Tailwind CSS v4.3.5 with an explicit build input (`tailwind.css`) scanning the template and app.js
+
+### Changed
+- **Unified panel styling**: Settings, install directories, and Manage Repos panels share one `.ui-panel` design language
+- **Keyboard handling**: Consolidated three conflicting Escape listeners into one priority-based handler; added outside-click dismissal for the version menu
+- **Accessibility**: Modal focus restore, `role="dialog"`/`aria-modal`, and labels for icon-only buttons
+- **Mobile layout**: Responsive breakpoints with a mobile repository selector
+
+### Fixed
+- **Web UI test fixture**: Replaced `file://` loading with a real dev server so external static assets resolve in browser tests
 ## [0.21.1] - 2026-06-22
 
 ### Fixed
